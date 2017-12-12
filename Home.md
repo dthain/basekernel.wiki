@@ -1,1 +1,7 @@
-Welcome to the basekernel wiki!
+## What is Basekernel?
+
+## Development Philosophy
+
+## Things that Basekernel is Not
+
+## Contributors
