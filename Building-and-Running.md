@@ -98,3 +98,22 @@ run /SAVER.EXE
 
 If you want to try it on a real machine, burn the CD-ROM image
 to a physical disc and reboot the machine.  It may or may not work!
+
+## Compatibility
+
+Basekernel compilation on linux has been tested with the following compilers:  
+
+| Compiler | Status                   |
+|----------|--------------------------|
+| GCC 4.7  | :heavy_check_mark: Works |
+| GCC 5.4  | :heavy_check_mark: Works |
+| GCC 6.3  | :heavy_check_mark: Works |
+| GCC 7.1  | :heavy_check_mark: Works |
+
+Basekernel has been tested with the following VM hypervisors:
+
+| VM Package    | Status                      | Notes                                          |
+|---------------|-----------------------------|------------------------------------------------|
+| qemu          | :heavy_check_mark: Works    | No known issues                                |
+| VirtualBox    | :warning: Works with issues | Mouse does not work, struct copies fail        |
+| VMware Player | :x: [Fails](https://github.com/dthain/basekernel/issues/38)                   | No suitable video mode found at boot           
