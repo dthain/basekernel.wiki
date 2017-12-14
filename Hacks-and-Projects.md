@@ -1,6 +1,4 @@
-## Hacks, Projects, and Other Ideas
-
-Now that you have the code running, here is a whole raft of ideas to
+Once you have the code running, here is a whole raft of ideas to
 try, starting some single-line code changes to more elaborate projects:
 
 * Modify main.c to display a custom startup message to welcome the user.
