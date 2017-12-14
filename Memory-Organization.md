@@ -1,11 +1,9 @@
-## Memory Organization
-
 The following memory organization is used throughout the code.
 To the extent possible, these definitions have been collected
 in memorylayout.h, but changing any of them may require some
 some significant code surgery.
 
-### Physical Memory Layout
+## Physical Memory Layout
 
 ```
 0000 0000 Reserved area for initial interrupt vector and BIOS data.
@@ -20,7 +18,7 @@ some significant code surgery.
           to avoid stomping on this area.
 ```
 
-### Virtual Memory Layout
+## Virtual Memory Layout
 
 ```
 0000 0000 First 2GB of VM space for all processes is directly mapped to
@@ -35,7 +33,7 @@ ffff fff0 (PROCESS_STACK_INIT) The high end of the user space is designated
           of memory.
 ```
 
-### Segmentation
+## Segmentation
 
 ```
 		Start	Length		Type	Privilege
