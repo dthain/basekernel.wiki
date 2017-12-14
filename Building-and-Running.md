@@ -1,0 +1,100 @@
+## How to Build Basekernel on Linux
+
+To avoid potential system-dependent behavior changes, you will
+want to use a cross-compiler. A cross-compiler is a compiler intended to
+run on one system, but compile code for a different one. In this case,
+your computer is the former system ("host"), and basekernel is the
+latter system ("target").
+
+The following script will build a suitable cross-compiler
+for Basekernel in the `cross` subdirectory:
+
+```
+./build-cross-compiler.sh
+```
+
+This may take a long time to run, so go get a cup of coffee.
+You only need to do this once before building basekernel.
+
+Once the build is complete, add the cross compiler to your PATH:
+
+```
+export PATH="$PWD/cross/bin:$PATH"
+```
+
+And then build Basekernel itself:
+
+```
+cd src
+make
+```
+
+## How to Build Basekernel on Mac OSX
+
+Although less tested, it is possible to build basekernel on OSX.
+First install [MacPorts](https://guide.macports.org/#installing.macports)
+and then use it to install a cross compiler:
+
+```
+port install i686-elf-gcc
+port install i686-elf-binutils
+```
+
+And also the `mkisofs` tool, which substitutes for `genisoimage`:
+
+```
+port install cdrtools
+export ISOGEN=mkisofs
+```
+
+Then build Basekernel as usual:
+
+```
+cd src
+make
+```
+
+## Running Basekernel in a Virtual Machine
+
+Once the build is complete, you should see a file `basekernel.iso`
+which is a bootable CD-ROM image containing the boot program,
+Basekernel itself, and a small number of sample programs.
+You can browse the contents of this CD-ROM using any standard utility.
+
+To execute the operating system, use a virtual machine technology
+like VMWare, VirtualBox, or QEMU, and direct it to use that image.
+
+For example, if you are using QEMU, this command-line should do it:
+
+```
+qemu-system-i386 -cdrom basekernel.iso
+```
+
+You should see something like this:
+
+<img src=screenshot.png align=center>
+
+After some initial boot messages, you will see the kernel shell prompt.
+This allows you to take some simple actions before running the first
+user level program.  For example, read the boot messages to see
+which ata unit the cdrom is mounted on.  Then, use the <tt>mount</tt> command
+to mount the cdrom filesystem on that unit:
+
+<pre>
+mount 2
+</pre>
+
+Use the <tt>list</tt> command to examine the root directory:
+
+<pre>
+list /
+</pre>
+
+And use the <tt>run</tt> command to run a program:
+
+<pre>
+run /SAVER.EXE
+</pre>
+
+If you want to try it on a real machine, burn the CD-ROM image
+to a physical disc and reboot the machine.  It may or may not work!
