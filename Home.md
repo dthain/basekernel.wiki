@@ -23,4 +23,4 @@ it will work on your particular machine, or work at all.  If you want
 to do some code hacking and learn about operating systems, you may like this.
 If you are hoping to download a new complete OS for your laptop, then you will not like Basekernel.
 
-If you have read this far and are still interested, please see the Getting Started page in the menu to the right.
+If you have read this far and are still interested, please read the [Basekernel Vision](https://github.com/dthain/basekernel/wiki/Basekernel-Vision) and then [Building and Running](https://github.com/dthain/basekernel/wiki/Building-and-Running) to get going.
