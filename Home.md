@@ -11,7 +11,7 @@ Basekernel can boot an Intel PC-compatible virtual machine in 32-bit protected
 mode, with support for VESA framebuffer graphics, ATA hard disks, ATAPI optical
 devices, basic system calls, and memory protection memory.  Simple user level
 programs can be loaded from a CDROM filesystem and make use of a basic graphics library.
-The kernel is stil under active development in early 2018.
+The kernel is still under active development in early 2018.
 
 Our goal is to keep Basekernel simple and easy to understand,
 so that others can build on it and take it in different directions.
