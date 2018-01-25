@@ -36,8 +36,8 @@ First install [MacPorts](https://guide.macports.org/#installing.macports)
 and then use it to install a cross compiler:
 
 ```
-port install i686-elf-gcc
-port install i686-elf-binutils
+port install i386-elf-gcc
+port install i386-elf-binutils
 ```
 
 And also the `mkisofs` tool, which substitutes for `genisoimage`:
