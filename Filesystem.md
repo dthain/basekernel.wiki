@@ -18,11 +18,11 @@ So, within kernel code, a file operation might look like:
     int unit_no = 0;
     char buffer[1000];
     const struct fs *filesystem_type = fs_get("fs_name");
-    struct fs_volume *v = fs_mount(filesystem_type, unit_no);
+    struct fs_volume *v = fs_volume_mount(filesystem_type, unit_no);
     struct fs_dirent *root = fs_volume_root(v);
     struct fs_dirent *d = fs_dirent_namei("/EXAMPLE.TXT")
-    struct file *f = fs_open(d, FS_FILE_READ);
-    while(fs_read(f, buffer, 1000) > 0)
+    struct file *f = fs_file_open(d, FS_FILE_READ);
+    while(fs_file_read(f, buffer, 1000) > 0)
       // do something with read text
     fs_close(f);
 
