@@ -12,7 +12,7 @@ From inside the `src` directory, run:
 
 You should get a qemu instance with nothing happening.
 
-Then just run gbd:
+Then just run gdb:
 
     i686-elf-gdb
 
