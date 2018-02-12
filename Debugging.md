@@ -4,7 +4,7 @@ This requires the relevant PR to be merged.
 
 To complete these instructions, you need:
 - qemu
-- The i686-elf version of gdb.
+- The i686-elf version of gdb.  Can be found [here](https://github.com/lordmilko/i686-elf-tools).
 
 From inside the `src` directory, run:
 
