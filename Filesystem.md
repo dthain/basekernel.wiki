@@ -140,6 +140,10 @@ Where the actual disk-writing happens. This was useful when `kevinfs` was transa
 - More rigorous testing.
 - Better way to specify fs registration on startup without having to change `main.c`.
 
+## Other notes
+
+`cdromfs`, though it stores filenames on disk as all capital letters, appears to have lowercase filenames from a user's perspective.  It matches lowercase filenames with uppercase ones on lookups, and makes uppercase files lowercase on read_dirs.
+
 ## Relevant examples
 
 See programs: write.c, copy.c
