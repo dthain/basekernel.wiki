@@ -1,6 +1,8 @@
-A process is created by the `process_run` system call, which takes the path to the program to run, an array of string arguments,
+Processes can be created similarly to in Linux, by using the system calls `fork` and `exec`.  Fork takes no arguments, and returns 0 to the child, and the pid of the child to the parent.  Exec takes the path to the program to run, an array of string arguments,
 and the number of arguments. These arguments must be under 255 characters in length, and are placed above the process stack
 at the time the process is created.
+
+The first process is created with `sys_process_run`, which takes similar arguments as `exec`.  (There is an analogous system call `process_run`, but this will likely be removed in favor of `fork` and `exec`.)
 
 Processes contain a process id (pid) as well as a process parent id (ppid). The pid is allocated by a next fit search
 through an array of 1024 available ids. This array also serves to allow easy lookup of processes by id.
