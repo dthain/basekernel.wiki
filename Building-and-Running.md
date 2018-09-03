@@ -29,23 +29,18 @@ cd src
 make
 ```
 
-## How to Build Basekernel on Mac OSX
+## How to Build Basekernel on macOS
 
-Although less tested, it is possible to build basekernel on OSX.
-First install [MacPorts](https://guide.macports.org/#installing.macports)
-and then use it to install a cross compiler:
-
-```
-port install i386-elf-gcc
-port install i386-elf-binutils
-```
+Although less tested, it is possible to build basekernel on macOS.
+First build the cross-compiler in the instructions above and modify Makefile.config to use the cross-compiler.
 
 And also the `mkisofs` tool, which substitutes for `genisoimage`:
 
 ```
-port install cdrtools
-export ISOGEN=mkisofs
+[port|brew] install cdrtools
 ```
+
+Change `Makefile.config` from `export ISOGEN=genisoimage` to `export ISOGEN=mkisofs`
 
 Then build Basekernel as usual:
 
