@@ -22,6 +22,8 @@ Once the build is complete, add the cross compiler to your PATH:
 export PATH="$PWD/cross/bin:$PATH"
 ```
 
+Also change `Makefile.config` to point to the cross-compiler instead of the default build of gcc.
+
 And then build Basekernel itself:
 
 ```
