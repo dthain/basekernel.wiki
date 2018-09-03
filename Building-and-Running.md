@@ -1,6 +1,7 @@
 ## How to Build Basekernel on Linux
 
-To avoid potential system-dependent behavior changes, you will
+Basekernel can be built on most Linux systems simply by running `make`.
+However, to avoid potential system-dependent behavior changes, you will
 want to use a cross-compiler. A cross-compiler is a compiler intended to
 run on one system, but compile code for a different one. In this case,
 your computer is the former system ("host"), and basekernel is the
@@ -22,7 +23,8 @@ Once the build is complete, add the cross compiler to your PATH:
 export PATH="$PWD/cross/bin:$PATH"
 ```
 
-Also change `Makefile.config` to point to the cross-compiler instead of the default build of gcc.
+Also change `Makefile.config` to point to the cross-compiler instead
+of the default build of gcc.
 
 And then build Basekernel itself:
 
@@ -34,7 +36,8 @@ make
 ## How to Build Basekernel on macOS
 
 Although less tested, it is possible to build basekernel on macOS.
-First build the cross-compiler in the instructions above and modify Makefile.config to use the cross-compiler.
+First build the cross-compiler in the instructions above and modify
+Makefile.config to use the cross-compiler.
 
 And also the `mkisofs` tool, which substitutes for `genisoimage`:
 
@@ -42,7 +45,8 @@ And also the `mkisofs` tool, which substitutes for `genisoimage`:
 [port|brew] install cdrtools
 ```
 
-Change `Makefile.config` from `export ISOGEN=genisoimage` to `export ISOGEN=mkisofs`
+Change `Makefile.config` from `export ISOGEN=genisoimage` to `export
+ISOGEN=mkisofs`
 
 Then build Basekernel as usual:
 
