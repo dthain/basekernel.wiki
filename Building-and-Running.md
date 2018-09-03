@@ -110,6 +110,7 @@ Basekernel compilation on linux has been tested with the following compilers:
 | GCC 5.4  | :heavy_check_mark: Works |
 | GCC 6.3  | :heavy_check_mark: Works |
 | GCC 7.1  | :heavy_check_mark: Works |
+| GCC 8.2  | :heavy_check_mark: Works |
 
 Basekernel has been tested with the following VM hypervisors:
 
