@@ -12,15 +12,15 @@ actually concerns basekernel).
 ## 1. The Boot Block
 
 To load the operating system, the hardware needs to be able to load an unknown
-amount of code, and executing it, handing over full control of the machine.
-How does it do this? It loads some constand amount of data containing the code 
+amount of code, and execute it, and hand over full control of the machine.
+How does it do this? It loads some constant amount of data containing the code 
 that can be used to load the rest of the OS.
 
 The hardware reads and runs one block from the boot drive, appropriately
 called the __boot block__. The boot block can then read the rest of the OS code
 for execution. The boot block is always written to load the OS, but since it
 always fits within one block it will be able to be read by the hardware. With
-that ocmplicated handoff handled, all software run from here on out is written
+that complicated handoff handled, all the software ran from here on out is written
 for use with the OS it is executing.
 
 
@@ -35,7 +35,7 @@ contained here sets up the CPU and memory, but most importantly sets up the
 interrupt tables, which the hardware will use to signal events to the
 operating system. The interupt table will be written somewhere on hardware
 and the code stored in `interrupt.c` to initiate the appropriate response (for
-more on this, read a section on interrupts.
+more on this, read the section on interrupts.
 
 
 ## 3. Main
@@ -43,7 +43,7 @@ more on this, read a section on interrupts.
 The last thing the Kernel Core does is execute `main.c`, where the rest of the
 OS code is executed, and any other subsystems are initialized.
 
-The operating system can now be considered "running" on the OS, but we users
+The operating system can now be considered "running", but we users
 have no means of interacting with it.
 
 
@@ -57,7 +57,7 @@ limited set of tools for running processes, which allows it to start a
 fully-featured shell program.
 
 
-## 5. Userspace and the Shell
+## 5. User space and the Shell
 
 At this point we get to the domain of the OS as most users experience it.
 This is where transitions are made to restrict permisions. Kshell executes
