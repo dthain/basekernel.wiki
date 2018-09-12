@@ -6,7 +6,7 @@ hardware-specific steps that involve calling the general code of the
 operating system.
 
 This documentation skips those steps to discuss the OS startup process (which
-actually concenrs basekernel).
+actually concerns basekernel).
 
 
 ## 1. The Boot Block
