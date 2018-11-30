@@ -12,7 +12,7 @@ Basekernel:
 
 While most users will feel like they are working with macros when writing paths for tags, tags are implemented in a manner that make them diverge significantly from UNIX macros.
 
-Tags do not map to a path string, they are associated with a file descriptor that the process holds. In other words, a tag is only valid if a file descriptor labeled with that tag is already associated with this process. This allows parent processes to instantiate child processes with a set of tagged directories that the children can operate in while giving the children no access or information about higher levels of the directory tree. Processes can now only operate in regions of the file system that they can “see,” allowing processes to be sandboxed much more tightly than in UNIX. A child with properly configured tags can learn nothing about any part of the file system that doesn’t descend from its tagged directory.
+Tags do not map to a path string, they are associated with a file descriptor that the process holds. In other words, a tag is only valid if a file descriptor labeled with that tag is already associated with this process. This allows parent processes to instantiate child processes with a set of tagged directories that the children can operate in while giving the children no access or information about higher levels of the directory tree. Processes can now only operate in regions of the file system that they can “see,” allowing processes to be sandboxed much more tightly than in UNIX. A child with properly configured tags can learn nothing about any part of the file system that does not descend from its tagged directory.
 
 
 
