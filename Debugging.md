@@ -6,17 +6,17 @@ To complete these instructions, you need:
 
 First, create a `.gdbinit` file that tells GDB to connect to QEMU on port 1234 and load symbols from the kernel, and from any one user program that you want to debug simultaneously:
 
-Contents of `.gdbinit` in the current directory:
+Here is an example:
 ```
 target remote localhost:1234
 add-symbol-file kernel/kernel.elf 0x10000
 add-symbol-file user/test.exe 0x80000000
 ```
 
-Then start QEMU in the usual way:
+Then start QEMU in the background with the -s and -S options:
 
 ```
-qemu-system-i386 -cdrom basekernel.iso -s -S
+qemu-system-i386 -cdrom basekernel.iso -s -S &
 ```
 
 You should get a qemu instance with nothing happening, because it is waiting for GDB to connect.  So run gdb:
